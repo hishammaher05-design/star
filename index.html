@@ -29,7 +29,6 @@
   --radius-sm: 8px;
   --radius-md: 12px;
   --radius-lg: 18px;
-  --deck-h: 46vh;
 }
 
 * {
@@ -51,13 +50,12 @@ html, body {
 body {
   display: flex;
   flex-direction: column;
-  padding-bottom: env(safe-area-inset-bottom);
 }
 
 .app-container {
   display: flex;
   flex-direction: column;
-  height: 100%;
+  height: 100vh;
   width: 100%;
 }
 
@@ -154,14 +152,14 @@ h1 .sub {
   }
   .left-stage {
     flex: 1.25;
-    padding: 16px 16px 16px 8px !important;
+    padding: 16px 16px 16px 8px;
   }
   .right-deck {
     flex: 1.05;
-    height: 100% !important;
-    border-top: none !important;
-    border-inline-start: 1px solid var(--border-subtle);
-    background: var(--bg-surface) !important;
+    height: 100%;
+    border-top: none;
+    border-left: 1px solid var(--border-subtle);
+    background: var(--bg-surface);
   }
 }
 
@@ -197,6 +195,7 @@ h1 .sub {
   display: flex;
   flex-direction: column;
   justify-content: center;
+  align-items: center;
   padding: 22px;
   text-align: center;
 }
@@ -263,12 +262,13 @@ h1 .sub {
 }
 
 .nav button:hover { background: var(--bg-card); }
+.nav button .t { font-size: 9px; color: var(--text-muted); margin-top: 2px; }
 
 .right-deck {
   background: linear-gradient(180deg, var(--bg-surface), #0D1424);
   border-top: 1px solid var(--border-subtle);
   padding: 8px 10px 12px;
-  height: var(--deck-h);
+  height: 46vh;
   display: flex;
   flex-direction: column;
   flex-shrink: 0;
@@ -315,6 +315,12 @@ h1 .sub {
 
 .tab:hover { color: var(--text-main); }
 
+.tab.active {
+  background: var(--text-pure);
+  color: var(--bg-main);
+  font-weight: 700;
+}
+
 .keys {
   flex: 1;
   overflow-y: auto;
@@ -337,27 +343,21 @@ h1 .sub {
   gap: 2px;
   cursor: pointer;
   padding: 4px 2px;
-  font-size: 15.5px;
+  font-size: 14px;
   transition: all 0.08s ease;
 }
 
 .k:hover { background: var(--bg-card-hover); }
+.k:active { transform: scale(0.96); }
 
-.welcome-message {
+.k .cap { font-size: 9px; color: var(--text-muted); }
+
+.empty {
+  grid-column: 1/-1;
   text-align: center;
-  padding: 40px 20px;
-  color: var(--text-main);
-}
-
-.welcome-message h2 {
-  font-size: 24px;
-  margin-bottom: 10px;
-  color: var(--text-pure);
-}
-
-.welcome-message p {
-  font-size: 14px;
-  line-height: 1.6;
+  color: var(--text-muted);
+  font-size: 13px;
+  padding: 20px;
 }
 </style>
 </head>
@@ -368,13 +368,12 @@ h1 .sub {
     <h1>
       <div class="logo-badge">∑</div>
       لوحة المعادلات الذكية
-      <span class="sub">Tablet Edition</span>
+      <span class="sub">v1.0</span>
     </h1>
     <div class="header-actions">
-      <button class="chip accent" id="penToggle">✏️ مسودة قلم</button>
+      <button class="chip" id="penToggle">✏️ قلم</button>
       <button class="chip" id="texToggle">LaTeX</button>
       <button class="chip" id="kbToggle">⌨ حروف</button>
-      <button class="chip" id="digitToggle">123</button>
     </div>
   </header>
 
@@ -382,66 +381,106 @@ h1 .sub {
     <div class="left-stage">
       <div class="sheet-wrapper">
         <div id="preview">
-          <div class="welcome-message">
-            <h2>✨ مرحباً بك</h2>
-            <p>تطبيق حاسبة الرياضيات الذكية</p>
-            <p style="color: var(--text-muted); margin-top: 20px; font-size: 12px;">
-              جاري تحميل المزيد من الميزات...
-            </p>
-          </div>
+          <div class="ph">📐 اختر من اللوحة للبدء</div>
         </div>
       </div>
 
       <div class="tools">
-        <button class="tool primary">⚡ حلّ المعادلة</button>
-        <button class="tool">📈 رسم بياني</button>
-        <button class="tool">📷 نسخ صورة</button>
-        <button class="tool">💾 تنزيل</button>
-        <button class="tool">📝 نسخ نص</button>
-        <button class="tool">📋 نسخ LaTeX</button>
+        <button class="tool primary">⚡ حل</button>
+        <button class="tool">📈 رسم</button>
+        <button class="tool">📷 صورة</button>
+        <button class="tool">💾 حفظ</button>
+        <button class="tool">📝 نسخ</button>
+        <button class="tool">📋 LaTeX</button>
       </div>
 
       <div class="nav">
-        <button>⌫<span>حذف</span></button>
-        <button>◀<span>يسار</span></button>
-        <button>▶<span>يمين</span></button>
-        <button>↱<span>خروج</span></button>
-        <button>▭<span>فراغ</span></button>
-        <button>↵<span>سطر</span></button>
-        <button>↶<span>تراجع</span></button>
-        <button>✕<span>مسح</span></button>
+        <button>⌫<span class="t">حذف</span></button>
+        <button>◀<span class="t">يسار</span></button>
+        <button>▶<span class="t">يمين</span></button>
+        <button>↱<span class="t">خروج</span></button>
+        <button>▭<span class="t">فراغ</span></button>
+        <button>↵<span class="t">سطر</span></button>
+        <button>↶<span class="t">تراجع</span></button>
+        <button>✕<span class="t">مسح</span></button>
       </div>
     </div>
 
     <div class="right-deck">
       <div class="searchbar">
-        <input id="q" placeholder="🔍 ابحث عن رمز أو قانون...">
+        <input id="q" placeholder="🔍 ابحث...">
       </div>
       <div class="tabs" id="tabs"></div>
-      <div class="keys" id="keys">
-        <div style="grid-column: 1/-1; text-align: center; color: var(--text-muted); padding: 20px;">
-          جاري التحميل...
-        </div>
-      </div>
+      <div class="keys" id="keys"></div>
     </div>
   </div>
 </div>
 
 <script>
-  console.log('✅ تطبيق حاسبة الرياضيات الذكية - تم التحميل بنجاح');
-  
-  // Basic initialization
-  document.addEventListener('DOMContentLoaded', function() {
-    console.log('📱 الصفحة جاهزة للعمل');
-    
-    // Example button interactions
-    const buttons = document.querySelectorAll('.chip');
-    buttons.forEach(btn => {
-      btn.addEventListener('click', function() {
-        this.classList.toggle('on');
-      });
-    });
+// تفعيل الأزرار
+document.querySelectorAll('.chip').forEach(btn => {
+  btn.addEventListener('click', function() {
+    this.classList.toggle('on');
   });
+});
+
+document.querySelectorAll('.tool').forEach(btn => {
+  btn.addEventListener('click', function() {
+    alert('تم الضغط على: ' + this.textContent);
+  });
+});
+
+// إضافة الفئات
+const categories = [
+  { name: 'أساسي', id: 'basic' },
+  { name: 'جبر', id: 'algebra' },
+  { name: 'تفاضل', id: 'calc' },
+  { name: 'هندسة', id: 'geom' },
+  { name: 'يوناني', id: 'greek' }
+];
+
+const tabsEl = document.getElementById('tabs');
+const keysEl = document.getElementById('keys');
+
+categories.forEach((cat, idx) => {
+  const tab = document.createElement('button');
+  tab.className = `tab ${idx === 0 ? 'active' : ''}`;
+  tab.textContent = cat.name;
+  tab.onclick = () => {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    loadCategory(cat.id);
+  };
+  tabsEl.appendChild(tab);
+});
+
+function loadCategory(catId) {
+  keysEl.innerHTML = '';
+  
+  const keys = {
+    basic: ['7', '8', '9', '÷', '4', '5', '6', '×', '1', '2', '3', '-', '0', '.', '+', '='],
+    algebra: ['x', 'y', 'z', 'a', 'b', 'c', 'f(x)', 'y=mx+b'],
+    calc: ['∫', '∑', 'd/dx', 'lim', '∂', 'Δ', '∇', '∞'],
+    geom: ['∠', '△', '□', '○', '∥', '⊥', '≅', '∼'],
+    greek: ['α', 'β', 'γ', 'δ', 'π', 'θ', 'λ', 'Ω']
+  };
+
+  (keys[catId] || []).forEach(k => {
+    const btn = document.createElement('button');
+    btn.className = 'k';
+    btn.textContent = k;
+    btn.onclick = () => {
+      const preview = document.getElementById('preview');
+      preview.innerHTML = '<span style="font-size: 24px; color: var(--text-pure);">' + k + '</span>';
+    };
+    keysEl.appendChild(btn);
+  });
+}
+
+// تحميل الفئة الأولى
+loadCategory('basic');
+
+console.log('✅ تطبيق حاسبة الرياضيات - جاهز للعمل');
 </script>
 
 </body>
