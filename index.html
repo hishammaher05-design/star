@@ -2,13 +2,9 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover, user-scalable=no">
-<meta name="theme-color" content="#111A2E">
-<title>حاسبة الرياضيات الذكية</title>
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="MathSmart">
-
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#16233A">
+<title>لوحة المعادلات الرياضية</title>
 <style>
 :root {
   --bg-main: #0B111E;
@@ -20,7 +16,6 @@
   --pen-primary: #FF3856;
   --pen-gradient: linear-gradient(135deg, #FF3856, #E01E3C);
   --accent-blue: #388BFD;
-  --accent-blue-grad: linear-gradient(135deg, #388BFD, #1D6AE5);
   --text-pure: #FFFFFF;
   --text-main: #E8EEF8;
   --text-muted: #8EA4C7;
@@ -34,7 +29,6 @@
 * {
   box-sizing: border-box;
   -webkit-tap-highlight-color: transparent;
-  user-select: none;
 }
 
 html, body {
@@ -63,17 +57,15 @@ header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  padding: 10px 18px;
+  padding: 12px 18px;
   background: var(--bg-surface);
   border-bottom: 1px solid var(--border-subtle);
   flex-shrink: 0;
   box-shadow: 0 4px 14px rgba(0,0,0,0.25);
-  z-index: 10;
 }
 
 h1 {
-  font-size: 17px;
+  font-size: 18px;
   font-weight: 700;
   margin: 0;
   display: flex;
@@ -85,31 +77,19 @@ h1 {
 .logo-badge {
   background: var(--pen-gradient);
   color: #fff;
-  width: 28px;
-  height: 28px;
+  width: 32px;
+  height: 32px;
   border-radius: var(--radius-sm);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-family: "Times New Roman", serif;
-  font-size: 18px;
+  font-size: 20px;
   box-shadow: 0 2px 8px rgba(255, 56, 86, 0.4);
-}
-
-h1 .sub {
-  color: var(--text-muted);
-  font-size: 11.5px;
-  font-weight: 400;
-  background: var(--bg-card);
-  padding: 3px 8px;
-  border-radius: 99px;
-  border: 1px solid var(--border-subtle);
 }
 
 .header-actions {
   display: flex;
   gap: 8px;
-  align-items: center;
 }
 
 .chip {
@@ -118,13 +98,9 @@ h1 .sub {
   color: var(--text-main);
   border-radius: 99px;
   font-size: 12px;
-  padding: 6px 14px;
+  padding: 6px 12px;
   cursor: pointer;
-  display: flex;
-  align-items: center;
-  gap: 5px;
   transition: all 0.2s ease;
-  font-weight: 500;
 }
 
 .chip:hover {
@@ -134,7 +110,6 @@ h1 .sub {
 
 .chip.on {
   background: var(--pen-gradient);
-  border-color: var(--pen-primary);
   color: #fff;
   box-shadow: 0 2px 10px rgba(255, 56, 86, 0.35);
 }
@@ -149,17 +124,6 @@ h1 .sub {
 @media (min-width: 860px) {
   .main-workspace {
     flex-direction: row-reverse;
-  }
-  .left-stage {
-    flex: 1.25;
-    padding: 16px 16px 16px 8px;
-  }
-  .right-deck {
-    flex: 1.05;
-    height: 100%;
-    border-top: none;
-    border-left: 1px solid var(--border-subtle);
-    background: var(--bg-surface);
   }
 }
 
@@ -176,8 +140,6 @@ h1 .sub {
   position: relative;
   flex: 1;
   min-height: 180px;
-  display: flex;
-  flex-direction: column;
   border-radius: var(--radius-lg);
   background: var(--paper-bg);
   color: #0F172A;
@@ -198,24 +160,22 @@ h1 .sub {
   align-items: center;
   padding: 22px;
   text-align: center;
+  min-height: 200px;
 }
 
-#preview .ph {
-  color: #64748B;
-  font-size: 14.5px;
-  font-weight: 500;
+.ph {
+  color: #94A3B8;
+  font-size: 14px;
+  direction: rtl;
 }
 
 .tools {
   display: flex;
   gap: 8px;
-  padding: 4px 0 6px;
+  padding: 6px 0;
   overflow-x: auto;
-  scrollbar-width: none;
   flex-shrink: 0;
 }
-
-.tools::-webkit-scrollbar { display: none; }
 
 .tool {
   flex: 0 0 auto;
@@ -223,20 +183,19 @@ h1 .sub {
   border: 1px solid var(--border-subtle);
   color: var(--text-main);
   border-radius: var(--radius-sm);
-  padding: 8px 14px;
-  font-size: 12.5px;
+  padding: 8px 12px;
+  font-size: 12px;
   cursor: pointer;
   white-space: nowrap;
   transition: all 0.15s ease;
-  font-weight: 500;
 }
 
-.tool:hover { background: var(--bg-card-hover); }
-.tool:active { transform: scale(0.96); }
+.tool:hover {
+  background: var(--bg-card-hover);
+}
 
 .tool.primary {
   background: var(--pen-gradient);
-  border-color: var(--pen-primary);
   color: #fff;
   font-weight: 700;
   box-shadow: 0 2px 10px rgba(255, 56, 86, 0.35);
@@ -246,7 +205,7 @@ h1 .sub {
   display: grid;
   grid-template-columns: repeat(8, 1fr);
   gap: 5px;
-  padding: 2px 0 6px;
+  padding: 6px 0;
   flex-shrink: 0;
 }
 
@@ -255,26 +214,38 @@ h1 .sub {
   border: 1px solid var(--border-subtle);
   color: var(--text-pure);
   border-radius: var(--radius-sm);
-  padding: 7px 0;
+  padding: 8px 0;
   font-size: 12px;
   cursor: pointer;
   transition: all 0.1s ease;
 }
 
-.nav button:hover { background: var(--bg-card); }
-.nav button .t { font-size: 9px; color: var(--text-muted); margin-top: 2px; }
+.nav button:hover {
+  background: var(--bg-card);
+}
 
 .right-deck {
   background: linear-gradient(180deg, var(--bg-surface), #0D1424);
   border-top: 1px solid var(--border-subtle);
-  padding: 8px 10px 12px;
-  height: 46vh;
+  padding: 10px;
+  height: 50vh;
   display: flex;
   flex-direction: column;
   flex-shrink: 0;
 }
 
-.searchbar { padding: 0 2px 8px; }
+@media (min-width: 860px) {
+  .right-deck {
+    height: 100%;
+    border-top: none;
+    border-left: 1px solid var(--border-subtle);
+    padding: 10px;
+  }
+}
+
+.searchbar {
+  padding: 0 0 8px 0;
+}
 
 .searchbar input {
   width: 100%;
@@ -282,23 +253,22 @@ h1 .sub {
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-sm);
   color: var(--text-pure);
-  font-size: 13px;
-  padding: 8px 12px;
+  font-size: 12px;
+  padding: 8px 10px;
   outline: none;
 }
 
-.searchbar input:focus { border-color: var(--accent-blue); }
+.searchbar input:focus {
+  border-color: var(--accent-blue);
+}
 
 .tabs {
   display: flex;
   gap: 6px;
+  padding: 0 0 8px 0;
   overflow-x: auto;
-  padding: 0 2px 8px;
-  scrollbar-width: none;
   flex-shrink: 0;
 }
-
-.tabs::-webkit-scrollbar { display: none; }
 
 .tab {
   flex: 0 0 auto;
@@ -306,14 +276,16 @@ h1 .sub {
   border: 1px solid var(--border-subtle);
   color: var(--text-muted);
   border-radius: 99px;
-  padding: 6px 14px;
-  font-size: 12.5px;
+  padding: 5px 12px;
+  font-size: 11px;
   cursor: pointer;
   transition: all 0.15s ease;
   font-weight: 500;
 }
 
-.tab:hover { color: var(--text-main); }
+.tab:hover {
+  color: var(--text-main);
+}
 
 .tab.active {
   background: var(--text-pure);
@@ -324,33 +296,36 @@ h1 .sub {
 .keys {
   flex: 1;
   overflow-y: auto;
-  padding: 2px 2px 6px;
   display: grid;
   gap: 6px;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(6, 1fr);
+  align-content: start;
+  padding-bottom: 6px;
 }
 
 .k {
   background: var(--bg-card);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-sm);
-  min-height: 48px;
+  min-height: 44px;
   color: var(--text-pure);
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 2px;
   cursor: pointer;
-  padding: 4px 2px;
+  padding: 6px;
   font-size: 14px;
   transition: all 0.08s ease;
+  text-align: center;
 }
 
-.k:hover { background: var(--bg-card-hover); }
-.k:active { transform: scale(0.96); }
+.k:hover {
+  background: var(--bg-card-hover);
+}
 
-.k .cap { font-size: 9px; color: var(--text-muted); }
+.k:active {
+  transform: scale(0.96);
+}
 
 .empty {
   grid-column: 1/-1;
@@ -367,8 +342,7 @@ h1 .sub {
   <header>
     <h1>
       <div class="logo-badge">∑</div>
-      لوحة المعادلات الذكية
-      <span class="sub">v1.0</span>
+      لوحة المعادلات الرياضية
     </h1>
     <div class="header-actions">
       <button class="chip" id="penToggle">✏️ قلم</button>
@@ -381,7 +355,7 @@ h1 .sub {
     <div class="left-stage">
       <div class="sheet-wrapper">
         <div id="preview">
-          <div class="ph">📐 اختر من اللوحة للبدء</div>
+          <div class="ph">📐 اختر من اللوحة أو اكتب معادلة</div>
         </div>
       </div>
 
@@ -395,20 +369,20 @@ h1 .sub {
       </div>
 
       <div class="nav">
-        <button>⌫<span class="t">حذف</span></button>
-        <button>◀<span class="t">يسار</span></button>
-        <button>▶<span class="t">يمين</span></button>
-        <button>↱<span class="t">خروج</span></button>
-        <button>▭<span class="t">فراغ</span></button>
-        <button>↵<span class="t">سطر</span></button>
-        <button>↶<span class="t">تراجع</span></button>
-        <button>✕<span class="t">مسح</span></button>
+        <button>⌫ حذف</button>
+        <button>◀ يسار</button>
+        <button>▶ يمين</button>
+        <button>↱ خروج</button>
+        <button>▭ فراغ</button>
+        <button>↵ سطر</button>
+        <button>↶ تراجع</button>
+        <button>✕ مسح</button>
       </div>
     </div>
 
     <div class="right-deck">
       <div class="searchbar">
-        <input id="q" placeholder="🔍 ابحث...">
+        <input id="q" placeholder="🔍 ابحث عن رمز...">
       </div>
       <div class="tabs" id="tabs"></div>
       <div class="keys" id="keys"></div>
@@ -417,31 +391,36 @@ h1 .sub {
 </div>
 
 <script>
-// تفعيل الأزرار
-document.querySelectorAll('.chip').forEach(btn => {
-  btn.addEventListener('click', function() {
-    this.classList.toggle('on');
-  });
-});
-
-document.querySelectorAll('.tool').forEach(btn => {
-  btn.addEventListener('click', function() {
-    alert('تم الضغط على: ' + this.textContent);
-  });
-});
-
-// إضافة الفئات
+// فئات الرموز الرياضية
 const categories = [
-  { name: 'أساسي', id: 'basic' },
-  { name: 'جبر', id: 'algebra' },
-  { name: 'تفاضل', id: 'calc' },
-  { name: 'هندسة', id: 'geom' },
-  { name: 'يوناني', id: 'greek' }
+  {
+    name: 'أساسي',
+    keys: ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '+', '-', '×', '÷', '=', '(', ')', '[', ']']
+  },
+  {
+    name: 'جبر',
+    keys: ['x', 'y', 'z', 'a', 'b', 'c', 'f(x)', 'x²', 'x³', 'xⁿ', 'ⁿ√x']
+  },
+  {
+    name: 'تفاضل',
+    keys: ['∫', '∑', 'lim', 'd/dx', '∂', 'Δ', '∇', '∞']
+  },
+  {
+    name: 'هندسة',
+    keys: ['∠', '△', '□', '○', '∥', '⊥', '≅', '∼', 'π', 'r', 'R']
+  },
+  {
+    name: 'يوناني',
+    keys: ['α', 'β', 'γ', 'δ', 'ε', 'θ', 'λ', 'π', 'ρ', 'σ', 'τ', 'ω']
+  }
 ];
 
+// عناصر DOM
 const tabsEl = document.getElementById('tabs');
 const keysEl = document.getElementById('keys');
+const previewEl = document.getElementById('preview');
 
+// إنشاء التبويبات
 categories.forEach((cat, idx) => {
   const tab = document.createElement('button');
   tab.className = `tab ${idx === 0 ? 'active' : ''}`;
@@ -449,38 +428,36 @@ categories.forEach((cat, idx) => {
   tab.onclick = () => {
     document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
     tab.classList.add('active');
-    loadCategory(cat.id);
+    loadKeys(categories[idx].keys);
   };
   tabsEl.appendChild(tab);
 });
 
-function loadCategory(catId) {
+// تحميل المفاتيح
+function loadKeys(keys) {
   keysEl.innerHTML = '';
-  
-  const keys = {
-    basic: ['7', '8', '9', '÷', '4', '5', '6', '×', '1', '2', '3', '-', '0', '.', '+', '='],
-    algebra: ['x', 'y', 'z', 'a', 'b', 'c', 'f(x)', 'y=mx+b'],
-    calc: ['∫', '∑', 'd/dx', 'lim', '∂', 'Δ', '∇', '∞'],
-    geom: ['∠', '△', '□', '○', '∥', '⊥', '≅', '∼'],
-    greek: ['α', 'β', 'γ', 'δ', 'π', 'θ', 'λ', 'Ω']
-  };
-
-  (keys[catId] || []).forEach(k => {
+  keys.forEach(key => {
     const btn = document.createElement('button');
     btn.className = 'k';
-    btn.textContent = k;
+    btn.textContent = key;
     btn.onclick = () => {
-      const preview = document.getElementById('preview');
-      preview.innerHTML = '<span style="font-size: 24px; color: var(--text-pure);">' + k + '</span>';
+      previewEl.innerHTML = '<div style="font-size: 28px; color: var(--text-pure);">' + key + '</div>';
     };
     keysEl.appendChild(btn);
   });
 }
 
-// تحميل الفئة الأولى
-loadCategory('basic');
+// تحميل أول فئة
+loadKeys(categories[0].keys);
 
-console.log('✅ تطبيق حاسبة الرياضيات - جاهز للعمل');
+// تفعيل الأزرار
+document.querySelectorAll('.chip').forEach(btn => {
+  btn.addEventListener('click', () => {
+    btn.classList.toggle('on');
+  });
+});
+
+console.log('✅ تطبيق حاسبة الرياضيات - جاهز');
 </script>
 
 </body>
